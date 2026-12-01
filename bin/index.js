@@ -11,7 +11,7 @@ import path from 'path';
 
 import { getConfig, saveConfig, getAccessToken, refreshAccessToken } from '../src/config.js';
 import { listAgents, getAgent, saveAgent, saveRunLog, initStorage } from '../src/storage.js';
-import { runConversionRetentionWorkflow } from '../src/retentionOptimizer.js';
+import { runAssetRecombinationWorkflow } from '../src/recombinationOptimizer.js';
 import BaseAgent from '../src/agents/BaseAgent.js';
 
 // Initialize storage folders and default agent configurations
@@ -28,12 +28,12 @@ function getAsciiLogo() {
   return [
     '',
     cyan("  ╔═══╗      ╔═══╗      ╔═══╗      ╔═══╗"),
-    cyan("  ║   ╠══════╣   ╠══════╣   ╠══════╣   ╠══════>  ") + blue("conversion-retention-pipeline"),
-    cyan("  ╚═══╝      ╚═══╝      ╚═══╝      ╚═══╝         ") + blue("============================="),
-    blue("                                                 Recombine & Optimize Google Ads Assets"),
+    cyan("  ║   ╠══════╣   ╠══════╣   ╠══════╣   ╠══════>  ") + blue("Winning Ads Agent for Google Ads"),
+    cyan("  ╚═══╝      ╚═══╝      ╚═══╝      ╚═══╝         ") + blue("================================"),
+    blue("                                                 Asset-Recombination CLI (RSA & PMax)"),
     '',
-    chalk.bold.cyan('=== conversion-retention-pipeline - Sweet Spot Asset Optimizer ==='),
-    chalk.blue('Querying active RSAs & PMax Text Assets (API v24) and fusing SUPER ADS'),
+    chalk.bold.cyan('=== Winning Ads Agent for Google Ads — Asset-Recombination Engine ==='),
+    chalk.blue('Querying active RSAs & PMax Text Assets (API v24) and recombining Winning SUPER ADS'),
     chalk.gray('Created via Google Antigravity CLI'),
     ''
   ].join('\n');
@@ -69,12 +69,12 @@ function showAgyPrerequisiteWarning(attemptedCmd) {
   console.log(yellowBox('⚠️   PREREQUISITE REQUIRED: GOOGLE ANTIGRAVITY CLI ("agy")'));
   console.log(yellowBox('================================================================================'));
   console.log();
-  console.log(whiteBold('  The Conversion Retention Pipeline works exclusively'));
+  console.log(whiteBold('  Winning Ads Agent for Google Ads (Asset-Recombination) works exclusively'));
   console.log(whiteBold('  INSIDE the Google Antigravity CLI environment!'));
   console.log();
   console.log(chalk.yellow('  Please start Antigravity first using the command "agy".'));
-  console.log(chalk.yellow('  After launching agy, you can execute conversion-retention commands,'));
-  console.log(chalk.yellow('  interact with persistent AI agents, and run recombination workflows.'));
+  console.log(chalk.yellow('  After launching agy, you can execute winning-ads-agent commands,'));
+  console.log(chalk.yellow('  interact with persistent AI agents, and run Asset-Recombination workflows.'));
   console.log();
   console.log(chalk.gray('  Note: On standard terminal shells, AI model reasoning is not enabled.'));
   console.log(chalk.gray('  Static output generation was skipped.'));
@@ -87,9 +87,9 @@ function showAgyPrerequisiteWarning(attemptedCmd) {
   console.log(cyanText('  👉 STEP 2:'));
   console.log(whiteBold('     Inside Antigravity, control all workflows using the clean CLI commands:'));
   console.log();
-  console.log('        ' + greenText('conversion-retention dashboard'));
-  console.log('        ' + greenText('conversion-retention run-workflow'));
-  console.log('        ' + greenText('conversion-retention chat'));
+  console.log('        ' + greenText('winning-ads-agent dashboard'));
+  console.log('        ' + greenText('winning-ads-agent run-workflow'));
+  console.log('        ' + greenText('winning-ads-agent chat'));
   console.log();
   console.log(yellowBox('================================================================================'));
   console.log(chalk.gray('  (Developer Override: execute command with "--force" or "--inside-agy")'));
@@ -107,9 +107,9 @@ if (!isRunningInsideAntigravity()) {
 const program = new Command();
 
 program
-  .name('conversion-retention')
-  .description('Google Ads Conversion Retention & Recombination CLI (requires Antigravity CLI)')
-  .version('1.0.0');
+  .name('winning-ads-agent')
+  .description('Winning Ads Agent for Google Ads — Asset-Recombination CLI (requires Antigravity CLI)')
+  .version('2.0.0');
 
 program.addHelpText('before', getAsciiLogo());
 
@@ -247,10 +247,10 @@ program
 // RUN WORKFLOW Command
 program
   .command('run-workflow')
-  .description('Run conversion retention analysis, score assets, and design SUPER ADS')
+  .description('Run Asset-Recombination analysis, score winning assets, and synthesize SUPER ADS')
   .option('-s, --sandbox', 'Force Sandbox mode with simulated campaigns data')
   .action(async (options) => {
-    console.log(chalk.bold.cyan('\n=== Run Conversion Retention Pipeline ===\n'));
+    console.log(chalk.bold.cyan('\n=== Run Winning Ads Asset-Recombination Pipeline ===\n'));
 
     const config = getConfig();
     let isSandbox = !!options.sandbox;
@@ -273,7 +273,7 @@ program
     }
 
     try {
-      const results = await runConversionRetentionWorkflow(config, accessToken, isSandbox);
+      const results = await runAssetRecombinationWorkflow(config, accessToken, isSandbox);
 
       console.log(chalk.bold.green('\n=== Optimization Analysis Report ===\n'));
       console.log(results.reportContent);
@@ -395,7 +395,7 @@ async function showInteractiveDashboard() {
   const choice = await select({
     message: 'Select action to execute:',
     choices: [
-      { name: '1. Run Conversion Retention Analysis (run-workflow)', value: 'run-workflow' },
+      { name: '1. Run Asset-Recombination Workflow (run-workflow)', value: 'run-workflow' },
       { name: '2. Chat with an AI Agent (chat)', value: 'chat' },
       { name: '3. Setup Google Ads API Connection (setup)', value: 'setup' },
       { name: '4. List Registered AI Agents', value: 'list-agents' },

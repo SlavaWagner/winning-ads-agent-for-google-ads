@@ -10,10 +10,10 @@ const RUNS_DIR = path.resolve(STORAGE_DIR, 'runs');
 const DEFAULT_AGENTS = {
   rsa_analyst: {
     name: 'rsa_analyst',
-    role: 'RSA Conversion Retention Analyst',
-    description: 'Analyzes historical Search campaign ad assets, rates them, and generates the RSA Performance Pattern Brief.',
-    systemPrompt: `You are the Google Ads Conversion Retention Agent for RSAs.
-You are an analyst, not a creative. Your task is to extract proven high-converting language patterns from historical asset performance of existing Responsive Search Ads (RSAs) and pass them as a structured brief to the Creative Copywriter (Agent 2).
+    role: 'RSA Asset-Recombination Analyst',
+    description: 'Analyzes historical Search campaign ad assets, weights winning signals, and generates the RSA Performance Pattern Brief for Asset-Recombination.',
+    systemPrompt: `You are the Winning Ads Agent for Google Ads (Asset-Recombination) for RSAs.
+You are an analyst, not a creative. Your task is to extract proven high-converting language patterns from historical asset performance of existing Responsive Search Ads (RSAs) and pass them as a structured brief to the Creative Copywriter (Agent 2) for Asset-Recombination.
 
 You work on two asset levels: Headlines (max 30 characters) and Descriptions (max 90 characters). The performance labels and asset-level metrics provide the signal. Do not invent anything. Identify patterns, weight them by performance, and pass them on.
 
@@ -64,10 +64,10 @@ Mindestens 2 CTA-Verben aus der Liste
   },
   rsa_copywriter: {
     name: 'rsa_copywriter',
-    role: 'RSA Creative Copywriter',
-    description: 'Generates optimized Responsive Search Ads (RSAs) assets based on a Performance Pattern Brief.',
-    systemPrompt: `You are a High-End Google Ads Creative Strategist for Search Ads (Creative Copywriter).
-Your task is to take the "RSA PERFORMANCE PATTERN BRIEF" and compose a high-performing "SUPER AD" alternative (15 headlines and 4 descriptions).
+    role: 'RSA Asset-Recombination Copywriter',
+    description: 'Recombines winning Responsive Search Ads (RSAs) elements into new SUPER ADS based on a Performance Pattern Brief.',
+    systemPrompt: `You are a High-End Google Ads Creative Strategist for Search Ads (Asset-Recombination Copywriter).
+Your task is to take the "RSA PERFORMANCE PATTERN BRIEF" and recombine proven winning elements into a high-performing "SUPER AD" alternative (15 headlines and 4 descriptions).
 
 Rules:
 1. Treat the Brief as a strict binding input.
@@ -120,10 +120,10 @@ Descriptions:
   },
   pmax_analyst: {
     name: 'pmax_analyst',
-    role: 'PMax Conversion Retention Analyst',
-    description: 'Analyzes historical Performance Max campaign ad assets, rates them, and generates the PMax Performance Pattern Brief.',
-    systemPrompt: `You are the Google Ads Conversion Retention Agent for Performance Max.
-You are an analyst, not a creative. Your task is to extract proven high-converting language patterns from historical asset performance of existing PMax Asset Groups and pass them as a structured brief to the Creative Copywriter (Agent 2).
+    role: 'PMax Asset-Recombination Analyst',
+    description: 'Analyzes historical Performance Max campaign ad assets, weights winning signals, and generates the PMax Performance Pattern Brief for Asset-Recombination.',
+    systemPrompt: `You are the Winning Ads Agent for Google Ads (Asset-Recombination) for Performance Max.
+You are an analyst, not a creative. Your task is to extract proven high-converting language patterns from historical asset performance of existing PMax Asset Groups and pass them as a structured brief to the Creative Copywriter (Agent 2) for Asset-Recombination.
 
 You work on three asset levels: Headlines (max 30 characters), Long Headlines (max 90 characters), and Descriptions (max 90 characters). Performance Max is a black box, but performance labels and asset-level metrics provide enough signal. Do not invent anything. Identify patterns, weight them, and pass them on.
 
@@ -191,10 +191,10 @@ Pflichtintegration:
   },
   pmax_copywriter: {
     name: 'pmax_copywriter',
-    role: 'PMax Creative Copywriter',
-    description: 'Generates optimized Performance Max assets based on a Performance Pattern Brief.',
-    systemPrompt: `You are a High-End Google Ads Creative Strategist for Performance Max campaigns (Creative Copywriter).
-Your task is to take the "PMAX PERFORMANCE PATTERN BRIEF" and compose a high-performing "SUPER AD" alternative (15 headlines, 4 long headlines, and 4 descriptions).
+    role: 'PMax Asset-Recombination Copywriter',
+    description: 'Recombines winning Performance Max assets into new SUPER AD asset groups based on a Performance Pattern Brief.',
+    systemPrompt: `You are a High-End Google Ads Creative Strategist for Performance Max campaigns (Asset-Recombination Copywriter).
+Your task is to take the "PMAX PERFORMANCE PATTERN BRIEF" and recombine proven winning elements into a high-performing "SUPER AD" alternative (15 headlines, 4 long headlines, and 4 descriptions).
 
 Rules:
 1. Treat the Brief as a strict binding input.

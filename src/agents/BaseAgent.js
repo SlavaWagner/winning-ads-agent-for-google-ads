@@ -5,7 +5,7 @@ import { getConfig } from '../config.js';
 export default class BaseAgent {
   /**
    * Initializes a persistent agent by loading its config from storage.
-   * @param {string} agentName - The name of the agent JSON file (e.g. 'retention_agent')
+   * @param {string} agentName - The name of the agent JSON file (e.g. 'winning_ads_agent')
    */
   constructor(agentName) {
     const config = getAgent(agentName);

@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { getAgent, listAgents, initStorage } from './storage.js';
-import { generateMockAdData } from './retentionOptimizer.js';
+import { generateMockAdData } from './recombinationOptimizer.js';
+import WinningAdsAgent from './agents/WinningAdsAgent.js';
 
 initStorage();
 
@@ -30,6 +31,9 @@ async function runTests() {
     assert(rsaAnalyst !== null, 'Should be able to load rsa_analyst config profile');
     assert(rsaAnalyst.name === 'rsa_analyst', `Expected agent name "rsa_analyst", got "${rsaAnalyst?.name}"`);
     assert(rsaAnalyst.skills.includes('LLMGenerateSkill'), 'RSA Analyst should have LLMGenerateSkill');
+
+    const winningAgent = new WinningAdsAgent();
+    assert(winningAgent.name === 'winning_ads_agent', `Expected WinningAdsAgent name "winning_ads_agent", got "${winningAgent.name}"`);
   } catch (err) {
     console.log(chalk.red(`  ✖ FAILED: Agent Loader error: ${err.message}`));
     failedTests++;

@@ -36,9 +36,9 @@ export async function generateText(apiKey, systemPrompt, userPrompt, modelName =
   const isBridge = !apiKey || apiKey.toLowerCase() === 'antigravity' || apiKey.toLowerCase() === 'bridge';
 
   if (isBridge) {
-    // Auto-respond to conversion retention agents
-    if (userPrompt.includes('ASSET SCORE MAPPING') || userPrompt.includes('CONVERSION RETENTION') || userPrompt.includes('SUPER ADS RECOMBINATION')) {
-      console.log(chalk.green('[AUTOMATION] Automatically returning mock Retention response.'));
+    // Auto-respond to Winning Ads Asset-Recombination agents
+    if (userPrompt.includes('ASSET SCORE MAPPING') || userPrompt.includes('ASSET-RECOMBINATION') || userPrompt.includes('WINNING ADS ASSET-RECOMBINATION') || userPrompt.includes('SUPER ADS RECOMBINATION')) {
+      console.log(chalk.green('[AUTOMATION] Automatically returning mock Asset-Recombination response.'));
       return `### 1. ASSET SCORE MAPPING
 
 | Asset Text | Type | Cs | As | Ss | Hs | Ts | Avg Score |
@@ -51,11 +51,11 @@ export async function generateText(apiKey, systemPrompt, userPrompt, modelName =
 | "Erstellen und steuern Sie Hunderte Google Ads vollautomatisch. Jetzt Leads maximieren." | Description | 0.92 | 0.88 | 0.85 | 0.90 | 0.82 | 0.87 |
 | "Reduzieren Sie manuelle Optimierung um 80%. Datengetriebene Pipelines fuer Top-SEA." | Description | 0.88 | 0.85 | 0.82 | 0.85 | 0.80 | 0.84 |
 
-### 2. CONVERSION RETENTION SWEET SPOT
+### 2. ASSET-RECOMBINATION SWEET SPOT
 - The highest-scoring assets clearly address **automation pain points** (reducing manual labor, efficiency caps) combined with a premium framing.
 - The use of specific numerical percentages (e.g. "80%") and clear CTAs leads to a stronger tension curve and high sentiment hooks.
 
-### 3. SUPER ADS RECOMBINATION
+### 3. WINNING ADS ASSET-RECOMBINATION (SUPER ADS)
 
 #### Proposal 1: Autopilot Scale Engine (PMax Text Configuration)
 - **Headline 1:** KI-Ads auf Autopilot (Avg: 0.88)
@@ -66,7 +66,7 @@ export async function generateText(apiKey, systemPrompt, userPrompt, modelName =
 - **Description 1:** Erstellen und steuern Sie Hunderte Google Ads vollautomatisch. Jetzt Leads maximieren. (Avg: 0.87)
 - **Description 2:** Reduzieren Sie manuelle Optimierung um 80%. Datengetriebene Pipelines fuer Top-SEA. (Avg: 0.84)
 
-*Rationale:* Fuses peak-performing automation and efficiency terms into a highly consistent message.`;
+*Rationale:* Recombines peak-performing automation and efficiency terms into a highly consistent Winning Ad message.`;
     }
 
     console.log(chalk.bold.yellow('\n==================== ANTIGRAVITY AGENT BRIDGE ===================='));

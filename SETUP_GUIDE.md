@@ -1,6 +1,6 @@
 # Google Ads API Setup Guide
 
-This guide details how to configure your Google Ads API credentials to connect with `conversion-retention-pipeline`.
+This guide details how to configure your Google Ads API credentials to connect with **Winning Ads Agent for Google Ads** (`winning-ads-agent-for-google-ads` — Asset-Recombination CLI).
 
 ## Crucial Requirement: Antigravity CLI
 
@@ -38,7 +38,7 @@ Since this CLI accesses campaign data on behalf of your Google Ads user, you mus
 1. Go to **APIs & Services > Credentials**.
 2. Click **Create Credentials** and choose **OAuth client ID**.
 3. Select **Web application** as the application type.
-4. Set the name (e.g. `Antigravity Retention Client`).
+4. Set the name (e.g. `Antigravity Winning Ads Client`).
 5. Under **Authorized redirect URIs**, add exactly:
    - `http://localhost:8085`
 6. Click **Create** and copy the generated **Client ID** and **Client Secret**.

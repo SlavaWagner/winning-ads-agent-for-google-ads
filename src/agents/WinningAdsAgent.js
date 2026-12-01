@@ -1,15 +1,15 @@
 import BaseAgent from './BaseAgent.js';
 
-export default class ConversionRetentionAgent extends BaseAgent {
+export default class WinningAdsAgent extends BaseAgent {
   constructor() {
-    super('retention_agent');
+    super('winning_ads_agent');
   }
 
   /**
-   * Run the scoring and recombination workflow.
+   * Run the Asset-Recombination scoring and synthesis workflow.
    * @param {Array<object>} rsaAds - Historical search ads
    * @param {Array<object>} pmaxAssets - Historical Performance Max assets
-   * @returns {Promise<string>} Detailed scoring, sweet spot mapping, and SUPER AD proposals
+   * @returns {Promise<string>} Detailed scoring, asset-recombination sweet spot mapping, and Winning Ad (SUPER AD) proposals
    */
   async optimizeAssets(rsaAds, pmaxAssets) {
     // Format RSA Ads
@@ -31,7 +31,7 @@ Text: "${asset.text}"`;
     }).join('\n');
 
     const userPrompt = `
-You are analyzing ad copywriting from active Google Ads campaigns.
+You are analyzing ad copywriting from active Google Ads campaigns for Asset-Recombination.
 
 Responsive Search Ads (RSA):
 =============================
@@ -41,7 +41,7 @@ Performance Max (PMax) Text Assets:
 =============================
 ${pmaxSummary}
 
-Please execute your Optimization tasks:
+Please execute your Asset-Recombination tasks:
 
 1. ASSET SCORE MAPPING:
    For EACH unique headline and description from the assets above, generate a score profile with the following ultra-conservative scores (0.00 to 1.00):
@@ -52,14 +52,14 @@ Please execute your Optimization tasks:
    - Tension Curve Score (Ts)
    Provide these scores in a structured Markdown Table (Columns: Asset Text, Type, Cs, As, Ss, Hs, Ts, Avg Score). Group headlines and descriptions separately.
 
-2. CONVERSION RETENTION SWEET SPOT:
+2. ASSET-RECOMBINATION SWEET SPOT:
    Analyze the common factors among the highest-scoring assets. Do they address specific pain points? Do they follow a clear PAS tension curve structure?
 
-3. SUPER ADS RECOMBINATION:
-   Design at least 3 distinct "SUPER ADS" combinations (RSAs or PMax text asset configurations) that fuse the absolute best elements:
+3. WINNING ADS ASSET-RECOMBINATION (SUPER ADS):
+   Design at least 3 distinct "SUPER ADS" combinations (RSAs or PMax text asset configurations) that recombine and fuse the absolute best elements:
    - Provide a title for each proposal.
    - List 5 headlines and 2 descriptions for each proposal, showing the calculated average Avg Score for each asset used.
-   - Explain why this combination represents a Conversion Retention Sweet Spot.
+   - Explain why this recombined asset set represents a Winning Ads Sweet Spot.
 
 Write the entire report in executive English. Do not add introductory chit-chat.
 `;

@@ -338,9 +338,9 @@ export function generateMockAdData() {
 }
 
 /**
- * Runs the Conversion Retention 2.0 workflow.
+ * Runs the Winning Ads Agent Asset-Recombination (v2.0) workflow.
  */
-export async function runConversionRetentionWorkflow(config, accessToken, isSandbox = false) {
+export async function runAssetRecombinationWorkflow(config, accessToken, isSandbox = false) {
   let rsaAssetPerformance = [];
   let rsaAdGroupPerformance = [];
   let pmaxAssetPerformance = [];
@@ -410,7 +410,7 @@ export async function runConversionRetentionWorkflow(config, accessToken, isSand
   }
 
   // ==================== RESPONSIVE SEARCH ADS (RSA) WORKFLOW ====================
-  logStep(chalk.bold.cyan('\n=== Starting RSA Conversion Retention Workflow ==='));
+  logStep(chalk.bold.cyan('\n=== Starting RSA Asset-Recombination Workflow ==='));
 
   // Group assets by campaign & ad group
   const rsaGroups = {};
@@ -557,7 +557,7 @@ ${finalAssets.descriptions.map((d, i) => `${i+1}. ${d}`).join('\n')}
   }
 
   // ==================== PERFORMANCE MAX (PMAX) WORKFLOW ====================
-  logStep(chalk.bold.cyan('\n=== Starting PMax Conversion Retention Workflow ==='));
+  logStep(chalk.bold.cyan('\n=== Starting PMax Asset-Recombination Workflow ==='));
 
   // Group assets by PMax Campaign
   const pmaxCampaigns = {};
@@ -720,7 +720,7 @@ Please apply all quality & compliance rules to polish and clean the headlines, l
     }
 
     // Link / Simulate mutate upload
-    const newAssetGroupName = `Conversion Retention ${new Date().toLocaleDateString()}`;
+    const newAssetGroupName = `Winning Ads Recombination ${new Date().toLocaleDateString()}`;
     if (isSandbox || !accessToken) {
       logStep(chalk.blue(`[SANDBOX] Mutating 15 headlines, 4 long headlines, and 4 descriptions in a single API call...`));
       logStep(chalk.blue(`[SANDBOX] Creating new Asset Group "${newAssetGroupName}" (Status: PAUSED) linking ${images.length} image assets...`));
@@ -762,15 +762,15 @@ ${finalAssets.descriptions.map((d, i) => `${i+1}. ${d}`).join('\n')}
   // 3. Compile and save the report
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const timestamp = Date.now();
-  const reportPath = path.resolve(__dirname, `../storage/runs/retention-report-${timestamp}.md`);
+  const reportPath = path.resolve(__dirname, `../storage/runs/recombination-report-${timestamp}.md`);
 
   const fullReport = `
-# Google Ads Conversion Retention 2.0 Report
+# Winning Ads Agent for Google Ads — Asset-Recombination Report
 *Generated: ${new Date().toLocaleString()}*
 
 ## Overview
-- Active Search Campaign & Ad Groups processed.
-- Active PMax Campaigns processed.
+- Active Search Campaign & Ad Groups processed via Asset-Recombination.
+- Active PMax Campaigns processed via Asset-Recombination.
 - API Version: v24 used for all actions.
 
 ## Detailed Runs per Campaign / Ad Group

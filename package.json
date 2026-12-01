@@ -1,12 +1,12 @@
 {
-  "name": "conversion-retention-pipeline-cli",
-  "version": "1.0.0",
-  "description": "Persistent AI Agents CLI for Google Ads Conversion Retention and Asset Scoring",
+  "name": "winning-ads-agent-for-google-ads",
+  "version": "2.0.0",
+  "description": "Winning Ads Agent for Google Ads — Persistent AI Agents CLI for Asset-Recombination and Performance Scoring",
   "main": "bin/index.js",
   "type": "module",
   "bin": {
-    "conversion-retention": "./bin/index.js",
-    "conversion-retention-pipeline": "./bin/index.js"
+    "winning-ads-agent": "./bin/index.js",
+    "winning-ads-agent-for-google-ads": "./bin/index.js"
   },
   "scripts": {
     "start": "node bin/index.js",
